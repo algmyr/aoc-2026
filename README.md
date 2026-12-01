@@ -1,0 +1,16 @@
+# Advent of Code 2026 - Roulette is Back in Town
+
+## The Languages
+
+* [Day 1 - Typst](https://github.com/algmyr/aoc-2026/tree/main/day01)
+* [Day 2 - ???](https://github.com/algmyr/aoc-2026/tree/main/day02)
+* [Day 3 - ???](https://github.com/algmyr/aoc-2026/tree/main/day03)
+* [Day 4 - ???](https://github.com/algmyr/aoc-2026/tree/main/day04)
+* [Day 5 - ???](https://github.com/algmyr/aoc-2026/tree/main/day05)
+* [Day 6 - ???](https://github.com/algmyr/aoc-2026/tree/main/day06)
+* [Day 7 - ???](https://github.com/algmyr/aoc-2026/tree/main/day07)
+* [Day 8 - ???](https://github.com/algmyr/aoc-2026/tree/main/day08)
+* [Day 9 - ???](https://github.com/algmyr/aoc-2026/tree/main/day09)
+* [Day 10 - ???](https://github.com/algmyr/aoc-2026/tree/main/day10)
+* [Day 11 - ???](https://github.com/algmyr/aoc-2026/tree/main/day11)
+* [Day 12 - ???](https://github.com/algmyr/aoc-2026/tree/main/day12)
