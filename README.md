@@ -3,7 +3,7 @@
 ## The Languages
 
 * [Day 1 - Typst](https://github.com/algmyr/aoc-2026/tree/main/day01)
-* [Day 2 - ???](https://github.com/algmyr/aoc-2026/tree/main/day02)
+* [Day 2 - APL](https://github.com/algmyr/aoc-2026/tree/main/day02)
 * [Day 3 - ???](https://github.com/algmyr/aoc-2026/tree/main/day03)
 * [Day 4 - ???](https://github.com/algmyr/aoc-2026/tree/main/day04)
 * [Day 5 - ???](https://github.com/algmyr/aoc-2026/tree/main/day05)
