@@ -1,0 +1,24 @@
+--- a/cppout/Makefile	2026-12-04 08:47:12.107343399 +0100
++++ b/cppout/Makefile	2026-12-04 08:49:33.588169798 +0100
+@@ -21,9 +21,17 @@
+ HEADERS=$(wildcard $(SRC_DIR)*.h) $(wildcard $(CORE_SRC_DIR)*.h) $(wildcard $(RUNTIME_SRC_DIR)*.h) $(wildcard $(ALLOC_SRC_DIR)*.h) $(wildcard $(UTILS_SRC_DIR)*.h)
+ CPP=$(wildcard $(SRC_DIR)*.cpp) $(wildcard $(CORE_SRC_DIR)*.cpp) $(wildcard $(RUNTIME_SRC_DIR)*.cpp) $(wildcard $(ALLOC_SRC_DIR)*.cpp) $(wildcard $(UTILS_SRC_DIR)*.cpp)
+ 
++OBJ_DIR=$(MAKE_PATH)/obj
++OBJS=$(patsubst $(MAKE_PATH)/%.cpp,$(OBJ_DIR)/%.o,$(CPP) $(MAKE_PATH)/app.cpp)
++
+ all: $(MAKE_PATH)/app
+ 
+-$(MAKE_PATH)/app: $(HEADERS) $(CPP) $(MAKE_PATH)/app.h $(MAKE_PATH)/app.cpp
+-	g++ $(CPPFLAGS) $(JSON_INCLUDES) $(DFLAGS) -o $(MAKE_PATH)/app $(CPP) $(MAKE_PATH)/app.cpp $(LINKAGE)
++$(OBJ_DIR)/%.o: $(MAKE_PATH)/%.cpp $(HEADERS) $(MAKE_PATH)/app.h
++	@mkdir -p $(dir $@)
++	g++ $(CPPFLAGS) $(JSON_INCLUDES) $(DFLAGS) -c $< -o $@
++
++$(MAKE_PATH)/app: $(OBJS)
++	g++ $(CPPFLAGS) -o $(MAKE_PATH)/app $(OBJS) $(LINKAGE)
++
+ clean:
+-	rm $(MAKE_PATH)/app
+\ No newline at end of file
++	rm -rf $(MAKE_PATH)/app $(OBJ_DIR)
