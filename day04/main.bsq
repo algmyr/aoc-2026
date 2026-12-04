@@ -8,41 +8,30 @@ public function chars(s: String): List<String> {
     return s.split<String>("");
 }
 
-public function is_ok(s: String, stride: Nat): Bool {
-    _debug stride;
-    var buckets = List::rangeOfNat(0n, stride).map<String>(fn(i) => "?");
-    var res = List::zip<String, Nat>(chars(s), List::rangeOfNat(0n, s.size())).reduce<List<String>>(fn(buckets, pair) => {
-      var c = pair.0;
-      var i = pair.1;
-      var ix = mod(i, stride);
-      var cur = buckets.get(ix);
-      if (c === "?") {
-        return buckets;
-      }
-      if (cur === "?") {
-        return buckets.set(ix, c);
-      } elif (cur !== c) {
-        return buckets.set(ix, "!");
-      } else {
-        return buckets;
-      }
-    }, buckets);
-    return res.reduce<Nat>(fn(acc, c) => {
-      if (c === "!") {
-        return acc + 1n;
-      }
-      return acc;
-    }, 0n) == 0n;
+public function is_ok(indexed: List<(|String, Nat|)>, stride: Nat): Bool {
+    return List::rangeOfNat(0n, stride).allOf(pred(i) => {
+        var seen = indexed.reduce<String>(fn(acc, pair) => {
+            var c = pair.0;
+            var j = pair.1;
+            if (mod(j, stride) != i | c === "?" | acc === "!") { return acc; }
+            if (acc === "?") { return c; }
+            if (acc !== c) { return "!"; }
+            return acc;
+           
+        }, "?");
+
+        return seen !== "!";
+    });
 }
 
 public function solve(s: String): Nat {
-    _debug String::concat(":: ", s);
-    var asd = List::rangeOfNat(1n, s.size() + 1n).filter(pred(i) => is_ok(s, i));
-    var qwe = asd.filter(pred(i) => i > 0n);
-    if (qwe.size() == 0n) {
+    var indexed = List::zip<String, Nat>(chars(s), List::rangeOfNat(0n, s.size()));
+    var res = List::rangeOfNat(1n, s.size() + 1n).findTry(pred(i) => is_ok(indexed, i));
+    if (res)@<Some<Nat>> {
+        return $res.value;
+    } else {
         return 123456789n;
     }
-    return qwe.front();
 }
 
 public function main(arg: String): (|Nat, Nat|) {
