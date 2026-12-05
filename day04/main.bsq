@@ -1,32 +1,26 @@
 declare namespace Main;
 
-public function mod(a: Nat, b: Nat): Nat {
-    return a - (a // b) * b;
-}
-
 public function chars(s: String): List<String> {
     return s.split<String>("");
 }
 
-public function is_ok(indexed: List<(|String, Nat|)>, stride: Nat): Bool {
-    return List::rangeOfNat(0n, stride).allOf(pred(i) => {
-        var seen = indexed.reduce<String>(fn(acc, pair) => {
-            var c = pair.0;
-            var j = pair.1;
-            if (mod(j, stride) != i | c === "?" | acc === "!") { return acc; }
-            if (acc === "?") { return c; }
-            if (acc !== c) { return "!"; }
-            return acc;
-           
-        }, "?");
+recursive function check(cs: List<String>, stride: Nat, i: Nat, constraint: String): Bool {
+    if (i >= cs.size()) { return true; }
 
-        return seen !== "!";
-    });
+    var c = cs.get(i);
+    if (c === "?") { return check(cs, stride, i + stride, constraint); }
+    if (constraint === "?") { return check(cs, stride, i + stride, c); }
+    if (constraint !== c) { return false; }
+    return check(cs, stride, i + stride, constraint);
+}
+
+public function is_ok(cs: List<String>, stride: Nat): Bool {
+    return List::rangeOfNat(0n, stride).allOf(pred(i) => check(cs, stride, i, "?"));
 }
 
 public function solve(s: String): Nat {
-    var indexed = List::zip<String, Nat>(chars(s), List::rangeOfNat(0n, s.size()));
-    var res = List::rangeOfNat(1n, s.size() + 1n).findTry(pred(i) => is_ok(indexed, i));
+    var cs = chars(s);
+    var res = List::rangeOfNat(1n, s.size() + 1n).findTry(pred(i) => is_ok(cs, i));
     if (res)@<Some<Nat>> {
         return $res.value;
     } else {
@@ -35,12 +29,12 @@ public function solve(s: String): Nat {
 }
 
 public function main(arg: String): (|Nat, Nat|) {
-     var lines = arg.split<String>("\n");
-     var mappedLines = lines.map<Nat>(fn(s) => solve(s));
-     var part1 = mappedLines.sum();
+    var lines = arg.split<String>("\n");
+    var mappedLines = lines.map<Nat>(fn(s) => solve(s));
+    var part1 = mappedLines.sum();
 
-     var beeg = String::concatAll(lines);
-     var part2 = solve(beeg);
+    var beeg = String::concatAll(lines);
+    var part2 = solve(beeg);
 
-     return (|part1, part2|);
+    return (|part1, part2|);
 }
