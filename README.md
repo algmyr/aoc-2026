@@ -6,7 +6,7 @@
 * [Day 2 - APL](https://github.com/algmyr/aoc-2026/tree/main/day02)
 * [Day 3 - Objective C](https://github.com/algmyr/aoc-2026/tree/main/day03)
 * [Day 4 - Bosque](https://github.com/algmyr/aoc-2026/tree/main/day04)
-* [Day 5 - ???](https://github.com/algmyr/aoc-2026/tree/main/day05)
+* [Day 5 - Scheme](https://github.com/algmyr/aoc-2026/tree/main/day05)
 * [Day 6 - ???](https://github.com/algmyr/aoc-2026/tree/main/day06)
 * [Day 7 - ???](https://github.com/algmyr/aoc-2026/tree/main/day07)
 * [Day 8 - ???](https://github.com/algmyr/aoc-2026/tree/main/day08)
