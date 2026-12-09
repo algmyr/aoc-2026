@@ -9,7 +9,7 @@
 * [Day 5 - Scheme](https://github.com/algmyr/aoc-2026/tree/main/day05)
 * [Day 6 - Lua](https://github.com/algmyr/aoc-2026/tree/main/day06)
 * [Day 7 - Racket](https://github.com/algmyr/aoc-2026/tree/main/day07)
-* [Day 8 - ???](https://github.com/algmyr/aoc-2026/tree/main/day08)
+* [Day 8 - J](https://github.com/algmyr/aoc-2026/tree/main/day08)
 * [Day 9 - ???](https://github.com/algmyr/aoc-2026/tree/main/day09)
 * [Day 10 - ???](https://github.com/algmyr/aoc-2026/tree/main/day10)
 * [Day 11 - ???](https://github.com/algmyr/aoc-2026/tree/main/day11)
