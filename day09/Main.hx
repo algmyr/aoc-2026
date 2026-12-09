@@ -39,99 +39,6 @@ function parseCell(c: Int): Int {
   }
 }
 
-final TILES = [
-    "#", //  0: none
-    "╶", //  1: E
-    "╴", //  2: W
-    "─", //  3: W|E
-    "╷", //  4: S
-    "┌", //  5: S|E
-    "┐", //  6: S|W
-    "┬", //  7: S|W|E
-    "╵", //  8: N
-    "└", //  9: N|E
-    "┘", // 10: N|W
-    "┴", // 11: N|W|E
-    "│", // 12: N|S
-    "├", // 13: N|S|E
-    "┤", // 14: N|S|W
-    "┼", // 15: N|S|W|E
-];
-
-function printGrid(edges: GridEdges) {
-  for (y in 0...edges.height) {
-    var line = "";
-    for (x in 0...edges.width) {
-      var p = new Point(x, y);
-      if (edges.count(p, WALL) == 4) {
-        line += "#";
-        continue;
-      }
-      var cell = 0;
-      var has_pipe = edges.count(p, PIPE) == 2;
-      if (edges.get(p, N) == PIPE) cell |= N;
-      if (edges.get(p, S) == PIPE) cell |= S;
-      if (edges.get(p, W) == PIPE) cell |= W;
-      if (edges.get(p, E) == PIPE) cell |= E;
-      if (has_pipe) {
-        line += TILES[cell];
-      } else {
-        line += ".";
-      }
-    }
-    Sys.println(line);
-  }
-}
-
-function printEdgeGrid(edges: GridEdges) {
-  for (y in 0...edges.height) {
-    var first = "+";
-    for (x in 0...edges.width) {
-      var p = new Point(x, y);
-      if (edges.get(p, N) == PIPE) {
-        first += "P+";
-      } else if (edges.get(p, N) == WALL) {
-        first += "W+";
-      } else {
-        first += "-+";
-      }
-    }
-    var second = "";
-    for (x in 0...edges.width) {
-      var p = new Point(x, y);
-      if (edges.get(p, W) == PIPE) {
-        second += "P";
-      } else if (edges.get(p, W) == WALL) {
-        second += "W";
-      } else {
-        second += "|";
-      }
-      second += " ";
-    }
-    if (edges.get(new Point(edges.width-1, y), E) == PIPE) {
-      second += "P";
-    } else if (edges.get(new Point(edges.width-1, y), E) == WALL) {
-      second += "W";
-    } else {
-      second += "|";
-    }
-    Sys.println(first);
-    Sys.println(second);
-  }
-  var last = "+";
-  for (x in 0...edges.width) {
-    var p = new Point(x, edges.height-1);
-    if (edges.get(p, S) == PIPE) {
-      last += "P+";
-    } else if (edges.get(p, S) == WALL) {
-      last += "W+";
-    } else {
-      last += "-+";
-    }
-  }
-  Sys.println(last);
-}
-
 class UnionOp {
   public var large: Int;
   public var small: Int;
@@ -144,7 +51,6 @@ class UnionOp {
   }
 }
   
-
 class DSU {
   public var parent: Array<Int>;
   public var size: Array<Int>;
@@ -181,37 +87,30 @@ class DSU {
   }
 
   public function union(p: Point, q: Point): Bool {
-    var rootX = find(p);
-    var rootY = find(q);
-    if (rootX == rootY) return false;
-    if (size[rootX] < size[rootY]) {
-      parent[rootX] = rootY;
-      ops.push(new UnionOp(rootY, rootX, size[rootY]));
-      size[rootY] += size[rootX];
-    } else {
-      parent[rootY] = rootX;
-      ops.push(new UnionOp(rootX, rootY, size[rootX]));
-      size[rootX] += size[rootY];
+    var large = find(p);
+    var small = find(q);
+    if (large == small) return false;
+    if (size[large] < size[small]) {
+      var tmp = large;
+      large = small;
+      small = tmp;
     }
+    parent[small] = large;
+    ops.push(new UnionOp(large, small, size[large]));
+    size[large] += size[small];
     return true;
   }
 
-  public function undo(): Bool {
-    if (ops.length == 0) return false;
-    var p = ops.pop();
-    parent[p.small] = p.small;
-    size[p.large] = p.oldLargeSize;
-    return true;
+  public function snapshot(): Int {
+    return ops.length;
   }
-}
 
-function dumpDSU(dsu: DSU, height: Int, width: Int) {
-  for (y in 0...height) {
-    for (x in 0...width) {
-      var p = new Point(x, y);
-      Sys.print(dsu.find(p) + " ");
+  public function restore(snapshot: Int) {
+    while (ops.length > snapshot) {
+      var p = ops.pop();
+      parent[p.small] = p.small;
+      size[p.large] = p.oldLargeSize;
     }
-    Sys.println("");
   }
 }
 
@@ -389,11 +288,8 @@ function main() {
     if (!do_one()) break;
   }
 
-  printGrid(edges);
-  printEdgeGrid(edges);
-  
   var cost = computeCost(edges);
-  Sys.println("Cost: " + cost);
+  Sys.println("Part 1: " + cost);
 
   var dsu = new DSU(height, width);
   for (y in 0...height) {
@@ -413,8 +309,6 @@ function main() {
       }
     }
   }
-
-  dumpDSU(dsu, height, width);
 
   var totalOpenCells = edges.height * edges.width;
   for (y in 0...edges.height) {
@@ -462,7 +356,7 @@ function main() {
       var preS = edges.get(p, S);
       var preW = edges.get(p, W);
       var preE = edges.get(p, E);
-      var snapshot = dsu.ops.length;
+      var snapshot = dsu.snapshot();
       var ok = true;
 
       for (dir in [N, S, W, E]) {
@@ -494,7 +388,7 @@ function main() {
       edges.set(p, W, preW);
       edges.set(p, E, preE);
       while (dsu.ops.length > snapshot) {
-        dsu.undo();
+        dsu.restore(snapshot);
       }
     }
     return false;
@@ -502,8 +396,8 @@ function main() {
   
   if (tryPlace(edges, dsu, 0, 0)) {
     var cost2 = computeCost(edges);
-    Sys.println("Final cost: " + cost2);
+    Sys.println("Part 2: " + cost2);
   } else {
-    Sys.println("No solution found");
+    Sys.println("Part 2: No solution found");
   }
 }
