@@ -11,6 +11,6 @@
 * [Day 7 - Racket](https://github.com/algmyr/aoc-2026/tree/main/day07)
 * [Day 8 - J](https://github.com/algmyr/aoc-2026/tree/main/day08)
 * [Day 9 - Haxe](https://github.com/algmyr/aoc-2026/tree/main/day09)
-* [Day 10 - ???](https://github.com/algmyr/aoc-2026/tree/main/day10)
+* [Day 10 - Julia](https://github.com/algmyr/aoc-2026/tree/main/day10)
 * [Day 11 - ???](https://github.com/algmyr/aoc-2026/tree/main/day11)
 * [Day 12 - ???](https://github.com/algmyr/aoc-2026/tree/main/day12)
